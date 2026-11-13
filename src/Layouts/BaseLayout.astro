@@ -1,7 +1,8 @@
 ---
-import Footer from "../components/Footer.astro";
-import Header from "../components/Header.astro";
+import Footer from "../Components/Footer.astro";
+import Header from "../Components/Header.astro";
 import "../styles/global.css";
+
 const name = "JaymeArabelle";
 const position = "Developer";
 ---
@@ -14,11 +15,27 @@ const position = "Developer";
         <meta name="viewport" content="width=device-width" />
         <meta name="generator" content={Astro.generator} />
         <title>{name} - {position}</title>
+
+        <script is:inline>
+            (() => {
+                const storedTheme = localStorage.getItem("theme");
+                const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+                const isDark = storedTheme ? storedTheme === "dark" : prefersDark;
+                document.documentElement.classList.toggle("dark", isDark);
+            })();
+        </script>
     </head>
-    <body>
+    <body class="bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-white transition-colors duration-300">
+        <div
+            id="progressBar"
+            class="fixed left-0 top-0 z-50 h-1 w-full origin-left scale-x-0 bg-orange-500"
+            aria-hidden="true"
+        ></div>
         <Header />
         <slot />
         <Footer />
+        <script type="module">
+            import "../styles/script/animation.js";
+        </script>
     </body>
-    
 </html>

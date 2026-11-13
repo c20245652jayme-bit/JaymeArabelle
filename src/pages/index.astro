@@ -9,9 +9,38 @@ import Services from "../sections/Services.astro";
 
 <BaseLayout>
     <Hero />
-    <About /> 
-    <Contact />
-    <Projects />
+    <About />
     <Services />
-
+    <Projects />
+    <section id="skills" class="px-8 py-16 md:px-20">
+        <h2 class="mb-8 text-3xl font-semibold">What Makes Us Special</h2>
+        <div class="flex flex-wrap gap-3">
+            <span class="glass-card">Quality Beans</span>
+            <span class="glass-card">Freshly Brewed</span>
+            <span class="glass-card">Friendly Service</span>
+            <span class="glass-card">Cozy Atmosphere</span>
+            <span class="glass-card">Affordable Prices</span>
+        </div>
+    </section>
+    <section id="education" class="bg-gray-100 px-8 py-16 dark:bg-gray-800 md:px-20">
+        <h2 class="mb-6 text-3xl font-semibold">Our Coffee Story</h2>
+        <div class="glass-card max-w-2xl">
+            <h3 class="text-xl font-semibold">From Bean to Cup</h3>
+            <p class="mt-3 leading-7 text-gray-600 dark:text-gray-300">
+                Every cup begins with carefully selected coffee beans, thoughtful
+                preparation, and a love for good coffee.
+            </p>
+        </div>
+    </section>
+    <section id="experience" class="px-8 py-16 md:px-20">
+        <h2 class="mb-6 text-3xl font-semibold">The Daily Grind Experience</h2>
+        <div class="glass-card max-w-2xl">
+            <h3 class="text-xl font-semibold">Your Everyday Escape</h3>
+            <p class="mt-3 leading-7 text-gray-600 dark:text-gray-300">
+                Whether you're starting your morning, taking a break, or meeting
+                friends, we're here to make your coffee time simple.
+            </p>
+        </div>
+    </section>
+    <Contact />
 </BaseLayout>

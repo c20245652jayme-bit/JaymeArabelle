@@ -1,16 +1,49 @@
 <header>
     <nav class="flex flex-wrap justify-between items-center gap-4 px-8 md:px-20 py-6">
-        <a href="#hero" class="text-xl font-semibold">Arabelle Jayme</a>
+        <a href="#hero" class="text-xl font-semibold text-gray-900 dark:text-gray-100">Arabelle Jayme</a>
 
         <div class="flex flex-wrap items-center gap-4 text-sm">
-            <a href="#hero">Home</a>
-            <a href="#about">About</a>
-            <a href="#services">Services</a>
-            <a href="#projects">Projects</a>
-            <a href="#skills">Skills</a>
-            <a href="#education">Education</a>
-            <a href="#experience">Experience</a>
-            <a href="#contact">Contact</a>
+            <a href="#hero" class="text-gray-700 hover:text-gray-900 dark:text-gray-200 dark:hover:text-white">Home</a>
+            <a href="#about" class="text-gray-700 hover:text-gray-900 dark:text-gray-200 dark:hover:text-white">About</a>
+            <a href="#services" class="text-gray-700 hover:text-gray-900 dark:text-gray-200 dark:hover:text-white">Services</a>
+            <a href="#projects" class="text-gray-700 hover:text-gray-900 dark:text-gray-200 dark:hover:text-white">Projects</a>
+            <a href="#skills" class="text-gray-700 hover:text-gray-900 dark:text-gray-200 dark:hover:text-white">Skills</a>
+            <a href="#education" class="text-gray-700 hover:text-gray-900 dark:text-gray-200 dark:hover:text-white">Education</a>
+            <a href="#experience" class="text-gray-700 hover:text-gray-900 dark:text-gray-200 dark:hover:text-white">Experience</a>
+            <a href="#contact" class="text-gray-700 hover:text-gray-900 dark:text-gray-200 dark:hover:text-white">Contact</a>
+            <button
+                id="toggledark"
+                type="button"
+                class="btn-primary"
+                aria-label="Toggle dark mode"
+                aria-pressed="false"
+            >Dark Mode</button>
+            <button id="replay" type="button" class="btn-primary">
+                Replay Timeline
+            </button>
         </div>
     </nav>
+
+    <script is:inline>
+        (() => {
+            const root = document.documentElement;
+            const toggle = document.getElementById("toggledark");
+
+            const updateButton = () => {
+                if (!toggle) return;
+                const isDark = root.classList.contains("dark");
+                toggle.textContent = isDark ? "Light Mode" : "Dark Mode";
+                toggle.setAttribute("aria-pressed", String(isDark));
+            };
+
+            updateButton();
+
+            toggle?.addEventListener("click", () => {
+                const nextDarkMode = !root.classList.contains("dark");
+                root.classList.toggle("dark", nextDarkMode);
+                localStorage.setItem("theme", nextDarkMode ? "dark" : "light");
+                updateButton();
+            });
+        })();
+    </script>
 </header>
