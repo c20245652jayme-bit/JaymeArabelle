@@ -69,7 +69,7 @@ if (projectsSection) {
 }
 
 // 7. OTHER SECTIONS - SCROLL ANIMATION
-gsap.utils.toArray("#about, #skills, #education, #experience, #contact").forEach(
+gsap.utils.toArray("#about, #skills, #contact").forEach(
   (section) => {
     gsap.from(section.querySelectorAll("h2, .glass-card"), {
       y: 50,

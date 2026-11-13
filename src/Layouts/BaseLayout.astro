@@ -3,8 +3,8 @@ import Footer from "../Components/Footer.astro";
 import Header from "../Components/Header.astro";
 import "../styles/global.css";
 
-const name = "JaymeArabelle";
-const position = "Developer";
+const name = "Jayme Arabelle";
+const position = "Web Developer";
 ---
 
 <html lang="en">
@@ -21,11 +21,13 @@ const position = "Developer";
                 const storedTheme = localStorage.getItem("theme");
                 const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
                 const isDark = storedTheme ? storedTheme === "dark" : prefersDark;
-                document.documentElement.classList.toggle("dark", isDark);
+                const root = document.documentElement;
+                root.classList.toggle("dark", isDark);
+                root.style.backgroundColor = isDark ? "#111827" : "#f9fafb";
             })();
         </script>
     </head>
-    <body class="bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-white transition-colors duration-300">
+    <body class="text-gray-900 transition-colors duration-300 dark:text-white">
         <div
             id="progressBar"
             class="fixed left-0 top-0 z-50 h-1 w-full origin-left scale-x-0 bg-orange-500"
